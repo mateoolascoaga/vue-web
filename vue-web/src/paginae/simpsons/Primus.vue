@@ -2,8 +2,10 @@
 
 import LogoSimpsons from '@/components/LogoSimpsons.vue';
 import Button from '@/components/ui/button/Button.vue';
+import { useFavoritosStore } from '@/stores/useFavoritos';
+import { Heart } from '@lucide/vue';
 
-
+const favoritosStore = useFavoritosStore()
 
 
 </script>
@@ -22,13 +24,20 @@ import Button from '@/components/ui/button/Button.vue';
 	<div>
     	<strong>This is an unofficial app (even though it looks so cool!)</strong>
 	</div>
-	<div className="mt-8 flex gap-5">
+	<div className="mt-8 flex gap-5 justify-center items-center">
 		<Button class="bg-white text-base border border-black hover:bg-simpsons-red focus:bg-simpsons-red rounded-none text-black h-7.5 py-0.5 px-5">
       		<RouterLink to="/">Exit</RouterLink>
     	</Button>
     	<Button class="bg-white text-base border border-black hover:bg-simpsons-red focus:bg-simpsons-red rounded-none text-black h-7.5 py-0.5 px-5">
       		<RouterLink to="/simpsons/about">Enter</RouterLink>
     	</Button>
+
+		<div class="flex items-center gap-2 text-black">
+			<Heart class="w-7 h-7 fill-simpsons-red text-simpsons-red"/>
+			<span>
+				{{ favoritosStore.totalFavoritos }}
+			</span>
+		</div>
 
       
 	</div>

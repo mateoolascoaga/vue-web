@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Card, CardContent, } from '@/components/ui/card'
 import { computed, ref } from 'vue';
-import { characters, type Character } from './data';
+import { characters, } from './data';
 import { useRouter } from 'vue-router';
 
 const router = useRouter()
